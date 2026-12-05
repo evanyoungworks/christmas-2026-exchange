@@ -21,7 +21,7 @@ async function loadDraw() {
 function show(view) {
   $("login-view").hidden = view !== "login";
   $("home-view").hidden = view !== "home";
-  $("logout").hidden = view !== "home";
+  $("session").hidden = view !== "home";
 }
 
 async function login(first, last, pin, remember = true) {
@@ -61,6 +61,7 @@ function logout() {
 
 function renderHome(recipient) {
   $("me-first").textContent = me.split(" ")[0];
+  $("me-full").textContent = me;
   $("recipient").textContent = recipient;
   $("recipient-first").textContent = recipient.split(" ")[0];
   show("home");
